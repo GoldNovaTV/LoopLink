@@ -1,0 +1,27 @@
+{
+  "name": "looplink-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LoopLink - Unified Resale Protocol",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:mobile": "cd apps/mobile && npm start",
+    "dev:api": "cd services/api && npm run dev",
+    "dev:infra": "docker-compose -f infra/docker-compose.yml up",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "type-check": "npm run type-check --workspaces"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
